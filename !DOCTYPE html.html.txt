@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diagnóstico: Afinidad Demand Activator | Grupo Avantex</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Lora:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --green-forest: #2D5016;
+      --green-moss: #3D6B2F;
+      --green-sage: #5A7C4A;
+      --beige-light: #F5F1ED;
+      --beige-sand: #E8DFD5;
+      --beige-warm: #D4C4B0;
+      --terra-warm: #C4825C;
+      --terra-dark: #8B5E3C;
+      --cream: #FBF8F3;
+      --text-dark: #2B2B2B;
+      --text-muted: #6B6B6B;
+      --accent-warm: #D4825C;
+      --spacing-xs: 8px;
+      --spacing-sm: 12px;
+      --spacing-md: 16px;
+      --spacing-lg: 24px;
+      --spacing-xl: 32px;
+      --spacing-2xl: 48px;
+      --border-radius: 12px;
+    }
+
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Lora', serif;
+      background: linear-gradient(135deg, #3D6B2F 0%, #2D5016 25%, #F5F1ED 50%, #E8DFD5 100%);
+      background-attachment: fixed;
+      color: var(--text-dark);
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    .page-wrapper {
+      background: rgba(251, 248, 243, 0.97);
+      backdrop-filter: blur(10px);
+      min-height: 100vh;
+      padding: var(--spacing-2xl) var(--spacing-lg);
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .header {
+      text-align: center;
+      margin-bottom: var(--spacing-2xl);
+      padding: var(--spacing-2xl) 0 var(--spacing-lg) 0;
+      border-bottom: 2px solid var(--beige-sand);
+    }
+
+    .logo-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--green-forest) 0%, var(--green-moss) 100%);
+      color: white;
+      padding: var(--spacing-xs) var(--spacing-md);
+      border-radius: 50px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: var(--spacing-md);
+    }
+
+    .header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 48px;
+      font-weight: 800;
+      margin-bottom: var(--spacing-sm);
+      background: linear-gradient(135deg, var(--green-forest) 0%, var(--terra-warm) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.2;
+    }
+
+    .header p {
+      font-size: 17px;
+      color: var(--text-muted);
+      max-width: 700px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    /* Form Section */
+    .form-section {
+      background: white;
+      border-radius: var(--border-radius);
+      padding: var(--spacing-xl);
+      border: 1px solid var(--beige-sand);
+      box-shadow: 0 8px 24px rgba(45, 80, 22, 0.08);
+    }
+
+    /* Block */
+    .question-block {
+      margin-bottom: var(--spacing-2xl);
+      padding-bottom: var(--spacing-lg);
+      border-bottom: 2px solid var(--beige-light);
+    }
+
+    .question-block:last-of-type {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .block-header {
+      margin-bottom: var(--spacing-lg);
+    }
+
+    .block-emoji {
+      font-size: 24px;
+      margin-right: 8px;
+    }
+
+    .block-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--green-forest);
+      margin-bottom: var(--spacing-xs);
+    }
+
+    .block-subtitle {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    /* Question Item */
+    .question-item {
+      margin-bottom: var(--spacing-lg);
+      padding: var(--spacing-md);
+      background: linear-gradient(135deg, #FAFAF7 0%, #F5F1ED 100%);
+      border-radius: 8px;
+      border: 1px solid var(--beige-sand);
+      transition: all 0.3s ease;
+    }
+
+    .question-item:hover {
+      border-color: var(--terra-warm);
+      box-shadow: 0 4px 12px rgba(196, 130, 92, 0.08);
+    }
+
+    .question-text {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-dark);
+      margin-bottom: var(--spacing-md);
+      line-height: 1.6;
+    }
+
+    .question-number {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--terra-warm);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+
+    /* Scale */
+    .likert-scale {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--spacing-sm);
+      flex-wrap: wrap;
+    }
+
+    .scale-option {
+      flex: 1;
+      min-width: 45px;
+    }
+
+    .scale-button {
+      width: 100%;
+      padding: var(--spacing-sm);
+      border: 2px solid var(--beige-sand);
+      border-radius: 8px;
+      background: white;
+      color: var(--text-dark);
+      font-family: 'Lora', serif;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      position: relative;
+    }
+
+    .scale-button:hover {
+      border-color: var(--terra-warm);
+      background: rgba(196, 130, 92, 0.05);
+    }
+
+    .scale-button.active {
+      background: linear-gradient(135deg, var(--terra-warm) 0%, var(--terra-dark) 100%);
+      color: white;
+      border-color: var(--terra-dark);
+      box-shadow: 0 4px 12px rgba(196, 130, 92, 0.2);
+    }
+
+    .scale-label {
+      font-size: 10px;
+      color: var(--text-muted);
+      text-align: center;
+      margin-top: 4px;
+      font-weight: 500;
+    }
+
+    .scale-label.start {
+      font-size: 11px;
+      color: var(--text-dark);
+      font-weight: 600;
+    }
+
+    /* Progress */
+    .progress-section {
+      margin-bottom: var(--spacing-xl);
+      padding-bottom: var(--spacing-lg);
+      border-bottom: 2px solid var(--beige-sand);
+    }
+
+    .progress-text {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: var(--spacing-md);
+      text-align: center;
+    }
+
+    .progress-bar-container {
+      width: 100%;
+      height: 8px;
+      background: var(--beige-sand);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--green-moss) 0%, var(--terra-warm) 100%);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    /* Submit Section */
+    .submit-section {
+      text-align: center;
+      margin-top: var(--spacing-xl);
+      padding-top: var(--spacing-lg);
+    }
+
+    .submit-button {
+      background: linear-gradient(135deg, var(--green-forest) 0%, var(--green-moss) 100%);
+      color: white;
+      padding: var(--spacing-md) var(--spacing-2xl);
+      border: none;
+      border-radius: var(--border-radius);
+      font-family: 'Playfair Display', serif;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 6px 16px rgba(45, 80, 22, 0.2);
+    }
+
+    .submit-button:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(45, 80, 22, 0.3);
+    }
+
+    .submit-button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .submit-helper {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: var(--spacing-md);
+      font-style: italic;
+    }
+
+    /* Results/Success Section */
+    .results-wrapper {
+      display: none;
+    }
+
+    .results-wrapper.show {
+      display: block;
+      animation: fadeIn 0.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .success-header {
+      text-align: center;
+      margin-bottom: var(--spacing-2xl);
+      padding: var(--spacing-2xl) 0 var(--spacing-lg) 0;
+    }
+
+    .success-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 42px;
+      font-weight: 800;
+      color: var(--green-forest);
+      margin-bottom: var(--spacing-md);
+    }
+
+    .success-subtitle {
+      font-size: 16px;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    /* Results Cards */
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: var(--spacing-lg);
+      margin-bottom: var(--spacing-2xl);
+    }
+
+    .result-category {
+      background: white;
+      border-radius: var(--border-radius);
+      padding: var(--spacing-lg);
+      border: 2px solid var(--beige-sand);
+      box-shadow: 0 6px 16px rgba(45, 80, 22, 0.08);
+    }
+
+    .result-category:hover {
+      box-shadow: 0 10px 24px rgba(45, 80, 22, 0.12);
+      border-color: var(--terra-warm);
+    }
+
+    .category-emoji {
+      font-size: 32px;
+      margin-bottom: var(--spacing-sm);
+    }
+
+    .category-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--green-forest);
+      margin-bottom: var(--spacing-md);
+    }
+
+    .score-display {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: var(--spacing-md);
+    }
+
+    .score-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .score-value {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--terra-warm);
+    }
+
+    .score-bar {
+      height: 6px;
+      background: var(--beige-sand);
+      border-radius: 3px;
+      overflow: hidden;
+      margin-bottom: var(--spacing-md);
+    }
+
+    .score-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--terra-warm) 0%, var(--terra-dark) 100%);
+      border-radius: 3px;
+      transition: width 0.8s ease;
+    }
+
+    .category-insight {
+      font-size: 13px;
+      color: var(--text-dark);
+      line-height: 1.6;
+      background: linear-gradient(135deg, rgba(90, 124, 74, 0.05) 0%, rgba(61, 107, 47, 0.03) 100%);
+      padding: var(--spacing-md);
+      border-radius: 8px;
+      border-left: 3px solid var(--green-moss);
+    }
+
+    /* Summary Section */
+    .summary-box {
+      background: linear-gradient(135deg, var(--green-forest) 0%, var(--green-moss) 100%);
+      color: white;
+      border-radius: var(--border-radius);
+      padding: var(--spacing-lg);
+      margin-bottom: var(--spacing-2xl);
+    }
+
+    .summary-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: var(--spacing-lg);
+    }
+
+    .summary-text {
+      font-size: 15px;
+      line-height: 1.8;
+      opacity: 0.95;
+    }
+
+    .profile-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: var(--spacing-sm) var(--spacing-md);
+      border-radius: 50px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-top: var(--spacing-md);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: var(--spacing-lg);
+      color: var(--text-muted);
+      font-size: 12px;
+      border-top: 2px solid var(--beige-sand);
+      margin-top: var(--spacing-2xl);
+    }
+
+    .footer-note {
+      max-width: 700px;
+      margin: 0 auto;
+      line-height: 1.8;
+      font-style: italic;
+    }
+
+    @media (max-width: 768px) {
+      .header h1 {
+        font-size: 36px;
+      }
+
+      .form-section {
+        padding: var(--spacing-lg);
+      }
+
+      .page-wrapper {
+        padding: var(--spacing-lg) var(--spacing-md);
+      }
+
+      .likert-scale {
+        gap: 6px;
+      }
+
+      .scale-button {
+        padding: var(--spacing-xs);
+        font-size: 12px;
+      }
+
+      .success-title {
+        font-size: 32px;
+      }
+
+      .results-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrapper">
+    <div class="container">
+      <div class="header">
+        <div class="logo-badge">Diagnóstico Demand Activator</div>
+        <h1>¿Eres Demand Activator?</h1>
+        <p>Identifica tu afinidad con el rol de E-commerce & Retail. Este cuestionario evalúa si tu perfil encaja con volumen, eficiencia y conversión rápida. Contesta con honestidad.</p>
+      </div>
+
+      <!-- FORM SECTION -->
+      <div class="form-section" id="formSection">
+        <div class="progress-section">
+          <div class="progress-text">Avance: <span id="answeredCount">0</span> de 20 respuestas</div>
+          <div class="progress-bar-container">
+            <div class="progress-bar" id="progressBar"></div>
+          </div>
+        </div>
+
+        <form id="surveyForm">
+          <!-- BLOQUE 1: ORIENTACIÓN A VOLUMEN/EFICIENCIA -->
+          <div class="question-block">
+            <div class="block-header">
+              <div class="block-title"><span class="block-emoji">🎯</span>Orientación a Volumen & Eficiencia</div>
+              <div class="block-subtitle">¿Qué te motiva: volumen y conversión o relación profunda?</div>
+            </div>
+
+            <div class="question-item">
+              <div class="question-number">Pregunta 1</div>
+              <div class="question-text">Me emociona cerrar muchas ventas en poco tiempo, aunque sea con contacto superficial</div>
+              <div class="likert-scale">
+                <div class="scale-option">
+                  <button type="button" class="scale-button" data-question="q1" data-value="1">1</button>
+                  <div class="scale-label start">En desacuerdo</div>
+                </div>
+                <div class="scale-option">
+                  <button type="button" class="scale-button" data-question="q1" data-value="2">2</button>
+                  <div class="scale-label">Algo en desacuerdo</div>
+                </div>
+                <div class="scale-option">
+                  <button type="button" class="scale-button" data-question="q1" data-value="3">3</button>
+                  <div class="scale-label">Algo de acuerdo</div>
+                </div>
+                <div class="scale-option">
+                  <button type="button" class="scale-button" data-question="q1" data-value="4">4</button>
+                  <div class="scale-label start">De acuerdo</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="question-item">
+              <div class="question-number">Pregunta 2</div>
+              <div class="question-text">Prefiero construir relaciones duraderas con clientes, aunque signifique menos transacciones inmediatas</div>
+              <div class="likert-scale">
+                <div class="scale-option">
+                  <button type="button" class="scale-button" data-question="q2" data-value="1">1</button>
+                  <div class="scale-label start">En desacuerdo</div>
+                </div>
+                <div class="scale-option">
+                  <button type="button" class="scale-button" data-question="q2" data-value="2">2</button>
+                  <div class="scale-label">Algo en desacuerdo</div>
+                </div>
+                <div class="scale-option">
+                  <button type="button" class="scale-button" data-question="q2" data-value="3">3</button>
+                  <div class="scale-label">Algo de acuerdo</div>
+                </div>
+                <div class="scale-option">
+                  <button type="button" class="scale-button" data-question="q2" data-value="4">4</button>
+                  <div class="scale-label start">De acuerdo</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="question-item">
+              <div class="question-number">Pregunta 3</div>
+              <div class="question-text">Me motiva lograr números: conversión, ticket, volumen de ventas cerradas</div>
+              <div class="likert-scale">
+                <div class="scale-option">
+                  <button type="button" class="scale-button" data-question="q3" data-value="1">1</button>
+                  <div class="scale-label start">En desacuerdo</div>
+                </div>
+                <div class="scale-option">
+                  <button type="button" class="scale-button" data-question="q3" data-value="2">2</button>
+                  <div class="scale-label">Algo en desacuerdo</div>
+                </div>
+                <div class="scale-option">
+                  <button type="button" class="scale-button" data-question="q3" data-value="3">3</button>
+                  <div class="scale-label">Algo de acuerdo</div>
+                </div>
+                <div class="scale-option">
+                  <button type="button" class="scale-button" data-question="q3" data-value="4">4</button>
+                  <div class="scale-label start">De acuerdo</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- BLOQUE 2: VELOCIDAD DE CONVERSIÓN Y CICLOS CORTOS -->
+          <div class="question-block">
+            <div class="block-header">
+              <div class="block-title"><span class="block-emoji">⚡</span>Velocidad de Conversión & Ciclos Cortos</div>
+              <div class="block-subtitle">¿Eres ágil en cerrar rápido o prefieres procesos largos?</div>
+            </div>
+
+            <div class="question-item">
+              <div class="question-number">Pregunta 4</div>
+              <div class="question-text">Me gusta cerrar ventas en ciclos muy cortos (3-5 días), sin dilaciones</div>
+              <div class="likert-scale">
+                <div class="scale-option">
+                  <button type="button" class="scale-button" data-question="q4" data-value="1">1</button>
+                  <div class="scale-label start">En desacuerdo</div>
+                </div>
+                <div class="scale-option">
+                  <button type="button" class="scale-button" data-question="q4" data-value="2">2</button>
+                  <div class="scale-label">Algo en desacuerdo</div>
+                </div>
+                <div class="scale-option">
+                  <button type="button" class="scale-button" data-question="q4" data-value="3">3</button>
+                  <div class="scale-label">Algo de acuerdo</div>
+                </div>
+                <div class="scale-option">
+                  <button type="button" class="scale-button" data-question="q4" data-value="4">4</button>
+                  <div class="scale-label start">De acuerdo</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="question-item">
+              <div class="question-number">Pregunta 5</div>
+              <div class="question-text">Disfruto el desafío de convertir leads web o visitantes de tienda en clientes el mismo día</div>
+              <div class="likert-scale">
+                <div class="scale-option">
+                  <button type="button" class="scale-button" data-question="q5" data-value="1">1</button>
+                  <div class="scale-label start">En desacuerdo</div>
+                </div>
+                <div class="scale-option">
+                  <button type="button" class="scale-button" data-question="q5" data-value="2">2</button>
+                  <div class="scale-label">Algo en desacuerdo</div>
+                </div>
+                <div class="scale-option">
+                  <button type="button" class="scale-button" data-question="q5" data-value="3">3</button>
+                  <div class="scale-label">Algo de acuerdo</div>
+                </div>
+                <div class="scale-option">
+                  <button type="button" class="scale-button" data-question="q5" data-value="4">4</button>
+                  <div class="scale-label start">De acuerdo</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="question-item">
+              <div class="question-number">Pregunta 6</div>
+              <div class="question-text">Prefiero procesos de venta largos (2+ meses) donde construyo relación profunda antes de cerrar</div>
+              <div class="likert-scale">
+                <div class="scale-option">
+                  <button type="button" class="scale-button" data-question="q6" data-value="1">1</button>
+                  <div class="scale-label start">En desacuerdo</div>
+                </div>
+                <div class="scale-option">
+                  <button type="button" class="scale-button" data-question="q6" data-value="2">2</button>
+                  <div class="scale-label">Algo en desacuerdo</div>
+                </div>
+                <div class="scale-option">
+                  <button type="button" class="scale-button" data-question="q6" data-value="3">3</button>
+                  <div class="scale-label">Algo de acuerdo</div>
+                </div>
+                <div class="scale-option">
+                  <button type="button" class="scale-button" data-question="q6" data-value="4">4</button>
+                  <div class="scale-label start">De acuerdo</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- BLOQUE 3: SISTEMATIZACIÓN OPERATIVA -->
+          <div class="question-block">
+            <div class="block-header">
+              <div class="block-title"><span class="block-emoji">📊</span>Sistematización Operativa</div>
+              <div class="block-subtitle">¿Eres disciplinada en procesos y registros?</div>
+            </div>
+
+            <div class="question-item">
+              <div class="question-number">Pregunta 7</div>
+              <div class="question-text">Me disciplino en registrar toda la información en CRM: lead, resultado, ticket, seguimiento</div>
+              <div class="likert-scale">
+                <div class="scale-option">
+                  <button type="button" class="scale-button" data-question="q7" data-value="1">1</button>
+                  <div class="scale-label start">En desacuerdo</div>
+                </div>
+                <div class="scale-option">
+                  <button type="button" class="scale-button" data-question="q7" data-value="2">2</button>
+                  <div class="scale-label">Algo en desacuerdo</div>
+                </div>
+                <div class="scale-option">
+                  <button type="button" class="scale-button" data-question="q7" data-value="3">3</button>
+                  <div class="scale-label">Algo de acuerdo</div>
+                </div>
+                <div class="scale-option">
+                  <button type="button" class="scale-button" data-question="q7" data-value="4">4</button>
+                  <div class="scale-label start">De acuerdo</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="question-item">
+              <div class="question-number">Pregunta 8</div>
+              <div class="question-text">Genero reportes de actividad regularmente (diario/semanal) sin necesidad de recordatorio</div>
+              <div class="likert-scale">
+                <div class="scale-option">
+                  <button type="button" class="scale-button" data-question="q8" data-value="1">1</button>
+                  <div class="scale-label start">En desacuerdo</div>
+                </div>
+                <div class="scale-option">
+                  <button type="button" class="scale-button" data-question="q8" data-value="2">2</button>
+                  <div class="scale-label">Algo en desacuerdo</div>
+                </div>
+                <div class="scale-option">
+                  <button type="button" class="scale-button" data-question="q8" data-value="3">3</button>
+                  <div class="scale-label">Algo de acuerdo</div>
+                </div>
+                <div class="scale-option">
+                  <button type="button" class="scale-button" data-question="q8" data-value="4">4</button>
+                  <div class="scale-label start">De acuerdo</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="question-item">
+              <div class="question-number">Pregunta 9</div>
+              <div class="question-text">Sigo procesos y checklist sin necesidad de improviso o cambios constantes</div>
+              <div class="likert-scale">
+                <div class="scale-option">
+                  <button type="button" class="scale-button" data-question="q9" data-value="1">1</button>
+                  <div class="scale-label start">En desacuerdo</div>
+                </div>
+                <div class="scale-option">
+                  <button type="button" class="scale-button" data-question="q9" data-value="2">2</button>
+                  <div class="scale-label">Algo en desacuerdo</div>
+                </div>
+                <div class="scale-option">
+                  <button type="button" class="scale-button" data-question="q9" data-value="3">3</button>
+                  <div class="scale-label">Algo de acuerdo</div>
+                </div>
+                <div class="scale-option">
+                  <button type="button" class="scale-button" data-question="q9" data-value="4">4</button>
+                  <div class="scale-label start">De acuerdo</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- BLOQUE 4: ENERGÍA PARA CONTACTO DIRECTO REPETITIVO -->
+          <div class="question-block">
+            <div class="block-header">
+              <div class="block-title"><span class="block-emoji">💡</span>Energía para Contacto Directo Repetitivo</div>
+              <div class="block-subtitle">¿Te energiza el contacto constante: llamadas, chat, piso?</div>
+            </div>
+
+            <div class="question-item">
+              <div class="question-number">Pregunta 10</div>
+              <div class="question-text">Me energiza hacer muchas llamadas o responder chat continuamente sin fatiga</div>
+              <div class="likert-scale">
+                <div class="scale-option">
+                  <button type="button" class="scale-button" data-question="q10" data-value="1">1</button>
+                  <div class="scale-label start">En desacuerdo</div>
+                </div>
+                <div class="scale-option">
+                  <button type="button" class="scale-button" data-question="q10" data-value="2">2</button>
+                  <div class="scale-label">Algo en desacuerdo</div>
+                </div>
+                <div class="scale-option">
+                  <button type="button" class="scale-button" data-question="q10" data-value="3">3</button>
+                  <div class="scale-label">Algo de acuerdo</div>
+                </div>
+                <div class="scale-option">
+                  <button type="button" class="scale-button" data-question="q10" data-value="4">4</button>
+                  <div class="scale-label start">De acuerdo</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="question-item">
+              <div class="question-number">Pregunta 11</div>
+              <div class="question-text">Disfruto estar en tienda o atender público constantemente sin sentir presión por ello</div>
+              <div class="likert-scale">
+                <div class="scale-option">
+                  <button type="button" class="scale-button" data-question="q11" data-value="1">1</button>
+                  <div class="scale-label start">En desacuerdo</div>
+                </div>
+                <div class="scale-option">
+                  <button type="button" class="scale-button" data-question="q11" data-value="2">2</button>
+                  <div class="scale-label">Algo en desacuerdo</div>
+                </div>
+                <div class="scale-option">
+                  <button type="button" class="scale-button" data-question="q11" data-value="3">3</button>
+                  <div class="scale-label">Algo de acuerdo</div>
+                </div>
+                <div class="scale-option">
+                  <button type="button" class="scale-button" data-question="q11" data-value="4">4</button>
+                  <div class="scale-label start">De acuerdo</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="question-item">
+              <div class="question-number">Pregunta 12</div>
+              <div class="question-text">Prefiero trabajos donde pueda estar tranquila/o sin contacto constante con clientes</div>
+              <div class="likert-scale">
+                <div class="scale-option">
+                  <button type="button" class="scale-button" data-question="q12" data-value="1">1</button>
+                  <div class="scale-label start">En desacuerdo</div>
+                </div>
+                <div class="scale-option">
+                  <button type="button" class="scale-button" data-question="q12" data-value="2">2</button>
+                  <div class="scale-label">Algo en desacuerdo</div>
+                </div>
+                <div class="scale-option">
+                  <button type="button" class="scale-button" data-question="q12" data-value="3">3</button>
+                  <div class="scale-label">Algo de acuerdo</div>
+                </div>
+                <div class="scale-option">
+                  <button type="button" class="scale-button" data-question="q12" data-value="4">4</button>
+                  <div class="scale-label start">De acuerdo</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- BLOQUE 5: MEMORIZACIÓN Y CONOCIMIENTO TÉCNICO -->
+          <div class="question-block">
+            <div class="block-header">
+              <div class="block-title"><span class="block-emoji">📋</span>Memorización & Conocimiento Técnico</div>
+              <div class="block-subtitle">¿Puedes memorizar catálogo y especificaciones?</div>
+            </div>
+
+            <div class="question-item">
+              <div class="question-number">Pregunta 13</div>
+              <div class="question-text">Puedo memorizar catálogo de productos (características, precios, combinaciones) sin dificultad</div>
+              <div class="likert-scale">
+                <div class="scale-option">
+                  <button type="button" class="scale-button" data-question="q13" data-value="1">1</button>
+                  <div class="scale-label start">En desacuerdo</div>
+                </div>
+                <div class="scale-option">
+                  <button type="button" class="scale-button" data-question="q13" data-value="2">2</button>
+                  <div class="scale-label">Algo en desacuerdo</div>
+                </div>
+                <div class="scale-option">
+                  <button type="button" class="scale-button" data-question="q13" data-value="3">3</button>
+                  <div class="scale-label">Algo de acuerdo</div>
+                </div>
+                <div class="scale-option">
+                  <button type="button" class="scale-button" data-question="q13" data-value="4">4</button>
+                  <div class="scale-label start">De acuerdo</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="question-item">
+              <div class="question-number">Pregunta 14</div>
+              <div class="question-text">Me gusta aprender y conocer en profundidad las características técnicas de productos</div>
+              <div class="likert-scale">
+                <div class="scale-option">
+                  <button type="button" class="scale-button" data-question="q14" data-value="1">1</button>
+                  <div class="scale-label start">En desacuerdo</div>
+                </div>
+                <div class="scale-option">
+                  <button type="button" class="scale-button" data-question="q14" data-value="2">2</button>
+                  <div class="scale-label">Algo en desacuerdo</div>
+                </div>
+                <div class="scale-option">
+                  <button type="button" class="scale-button" data-question="q14" data-value="3">3</button>
+                  <div class="scale-label">Algo de acuerdo</div>
+                </div>
+                <div class="scale-option">
+                  <button type="button" class="scale-button" data-question="q14" data-value="4">4</button>
+                  <div class="scale-label start">De acuerdo</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="question-item">
+              <div class="question-number">Pregunta 15</div>
+              <div class="question-text">Respondo objeciones operacionales comunes (precio, entrega, garantía) sin necesidad de consultar</div>
+              <div class="likert-scale">
+                <div class="scale-option">
+                  <button type="button" class="scale-button" data-question="q15" data-value="1">1</button>
+                  <div class="scale-label start">En desacuerdo</div>
+                </div>
+                <div class="scale-option">
+                  <button type="button" class="scale-button" data-question="q15" data-value="2">2</button>
+                  <div class="scale-label">Algo en desacuerdo</div>
+                </div>
+                <div class="scale-option">
+                  <button type="button" class="scale-button" data-question="q15" data-value="3">3</button>
+                  <div class="scale-label">Algo de acuerdo</div>
+                </div>
+                <div class="scale-option">
+                  <button type="button" class="scale-button" data-question="q15" data-value="4">4</button>
+                  <div class="scale-label start">De acuerdo</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="question-item">
+              <div class="question-number">Pregunta 16</div>
+              <div class="question-text">Necesito muchas consultas a supervisor o gerencia antes de responder cliente</div>
+              <div class="likert-scale">
+                <div class="scale-option">
+                  <button type="button" class="scale-button" data-question="q16" data-value="1">1</button>
+                  <div class="scale-label start">En desacuerdo</div>
+                </div>
+                <div class="scale-option">
+                  <button type="button" class="scale-button" data-question="q16" data-value="2">2</button>
+                  <div class="scale-label">Algo en desacuerdo</div>
+                </div>
+                <div class="scale-option">
+                  <button type="button" class="scale-button" data-question="q16" data-value="3">3</button>
+                  <div class="scale-label">Algo de acuerdo</div>
+                </div>
+                <div class="scale-option">
+                  <button type="button" class="scale-button" data-question="q16" data-value="4">4</button>
+                  <div class="scale-label start">De acuerdo</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- BLOQUE 6: CONFORMIDAD CON CATÁLOGO PREESTABLECIDO -->
+          <div class="question-block">
+            <div class="block-header">
+              <div class="block-title"><span class="block-emoji">🎁</span>Conformidad con Catálogo Preestablecido</div>
+              <div class="block-subtitle">¿Eres ejecutora de catálogo o necesitas personalizar?</div>
+            </div>
+
+            <div class="question-item">
+              <div class="question-number">Pregunta 17</div>
+              <div class="question-text">Disfruto presentar soluciones preestablecidas del catálogo sin necesidad de personalizarlas para cada cliente</div>
+              <div class="likert-scale">
+                <div class="scale-option">
+                  <button type="button" class="scale-button" data-question="q17" data-value="1">1</button>
+                  <div class="scale-label start">En desacuerdo</div>
+                </div>
+                <div class="scale-option">
+                  <button type="button" class="scale-button" data-question="q17" data-value="2">2</button>
+                  <div class="scale-label">Algo en desacuerdo</div>
+                </div>
+                <div class="scale-option">
+                  <button type="button" class="scale-button" data-question="q17" data-value="3">3</button>
+                  <div class="scale-label">Algo de acuerdo</div>
+                </div>
+                <div class="scale-option">
+                  <button type="button" class="scale-button" data-question="q17" data-value="4">4</button>
+                  <div class="scale-label start">De acuerdo</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="question-item">
+              <div class="question-number">Pregunta 18</div>
+              <div class="question-text">Necesito diseñar soluciones personalizadas para cada cliente, no simplemente vender lo que existe</div>
+              <div class="likert-scale">
+                <div class="scale-option">
+                  <button type="button" class="scale-button" data-question="q18" data-value="1">1</button>
+                  <div class="scale-label start">En desacuerdo</div>
+                </div>
+                <div class="scale-option">
+                  <button type="button" class="scale-button" data-question="q18" data-value="2">2</button>
+                  <div class="scale-label">Algo en desacuerdo</div>
+                </div>
+                <div class="scale-option">
+                  <button type="button" class="scale-button" data-question="q18" data-value="3">3</button>
+                  <div class="scale-label">Algo de acuerdo</div>
+                </div>
+                <div class="scale-option">
+                  <button type="button" class="scale-button" data-question="q18" data-value="4">4</button>
+                  <div class="scale-label start">De acuerdo</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="question-item">
+              <div class="question-number">Pregunta 19</div>
+              <div class="question-text">Vendo bundles o combos prearmados sin necesidad de modificarlos según cliente</div>
+              <div class="likert-scale">
+                <div class="scale-option">
+                  <button type="button" class="scale-button" data-question="q19" data-value="1">1</button>
+                  <div class="scale-label start">En desacuerdo</div>
+                </div>
+                <div class="scale-option">
+                  <button type="button" class="scale-button" data-question="q19" data-value="2">2</button>
+                  <div class="scale-label">Algo en desacuerdo</div>
+                </div>
+                <div class="scale-option">
+                  <button type="button" class="scale-button" data-question="q19" data-value="3">3</button>
+                  <div class="scale-label">Algo de acuerdo</div>
+                </div>
+                <div class="scale-option">
+                  <button type="button" class="scale-button" data-question="q19" data-value="4">4</button>
+                  <div class="scale-label start">De acuerdo</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="question-item">
+              <div class="question-number">Pregunta 20</div>
+              <div class="question-text">Mi satisfacción laboral no depende de "crear la solución perfecta para cada cliente"</div>
+              <div class="likert-scale">
+                <div class="scale-option">
+                  <button type="button" class="scale-button" data-question="q20" data-value="1">1</button>
+                  <div class="scale-label start">En desacuerdo</div>
+                </div>
+                <div class="scale-option">
+                  <button type="button" class="scale-button" data-question="q20" data-value="2">2</button>
+                  <div class="scale-label">Algo en desacuerdo</div>
+                </div>
+                <div class="scale-option">
+                  <button type="button" class="scale-button" data-question="q20" data-value="3">3</button>
+                  <div class="scale-label">Algo de acuerdo</div>
+                </div>
+                <div class="scale-option">
+                  <button type="button" class="scale-button" data-question="q20" data-value="4">4</button>
+                  <div class="scale-label start">De acuerdo</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Submit Section -->
+          <div class="submit-section">
+            <button type="submit" class="submit-button" id="submitBtn" disabled>Enviar Respuestas</button>
+            <div class="submit-helper">Completa todas las preguntas para activar el envío</div>
+          </div>
+        </form>
+      </div>
+
+      <!-- RESULTS SECTION -->
+      <div class="results-wrapper" id="resultsWrapper">
+        <div class="success-header">
+          <div class="success-title">Tu Afinidad Demand Activator</div>
+          <div class="success-subtitle">Análisis basado en tus respuestas. Esta es una fotografía de tu alineación con el rol de E-commerce & Retail.</div>
+        </div>
+
+        <!-- Summary -->
+        <div class="summary-box">
+          <div class="summary-title">✓ Respuestas Recibidas</div>
+          <div class="summary-text">
+            Gracias por tu honestidad. Tu perfil comercial ha sido analizado para identificar afinidad con el rol Demand Activator: volumen, eficiencia, ciclos cortos, catálogo preestablecido, contacto directo repetitivo. Este diagnóstico será usado para explorar si este rol magnifica tu impacto en la organización.
+          </div>
+          <div class="profile-badge">Diagnóstico Completado</div>
+        </div>
+
+        <!-- Results Grid -->
+        <div class="results-grid">
+          <div class="result-category">
+            <div class="category-emoji">🎯</div>
+            <div class="category-name">Orientación a Volumen</div>
+            <div class="score-display">
+              <div class="score-label">Puntuación</div>
+              <div class="score-value" id="scoreVolume">9</div>
+            </div>
+            <div class="score-bar">
+              <div class="score-fill" id="barVolume" style="width: 75%"></div>
+            </div>
+            <div class="category-insight">
+              <strong>¿Qué significa?</strong> Tu nivel de motivación hacia volumen, conversión y números. Alto = te emociona cerrar muchas transacciones. Bajo = prefieres relación profunda.
+            </div>
+          </div>
+
+          <div class="result-category">
+            <div class="category-emoji">⚡</div>
+            <div class="category-name">Velocidad de Conversión</div>
+            <div class="score-display">
+              <div class="score-label">Puntuación</div>
+              <div class="score-value" id="scoreSpeed">10</div>
+            </div>
+            <div class="score-bar">
+              <div class="score-fill" id="barSpeed" style="width: 75%"></div>
+            </div>
+            <div class="category-insight">
+              <strong>¿Qué significa?</strong> Tu capacidad de cerrar en ciclos cortos (3-5 días). Alto = ágil, decisiones rápidas. Bajo = prefieres procesos largos.
+            </div>
+          </div>
+
+          <div class="result-category">
+            <div class="category-emoji">📊</div>
+            <div class="category-name">Sistematización Operativa</div>
+            <div class="score-display">
+              <div class="score-label">Puntuación</div>
+              <div class="score-value" id="scoreSystem">9</div>
+            </div>
+            <div class="score-bar">
+              <div class="score-fill" id="barSystem" style="width: 75%"></div>
+            </div>
+            <div class="category-insight">
+              <strong>¿Qué significa?</strong> Tu disciplina en CRM, reportes y procesos. Alto = metódico, cumple checklist. Bajo = improvisa, evita registros.
+            </div>
+          </div>
+
+          <div class="result-category">
+            <div class="category-emoji">💡</div>
+            <div class="category-name">Energía de Contacto Directo</div>
+            <div class="score-display">
+              <div class="score-label">Puntuación</div>
+              <div class="score-value" id="scoreEnergy">11</div>
+            </div>
+            <div class="score-bar">
+              <div class="score-fill" id="barEnergy" style="width: 75%"></div>
+            </div>
+            <div class="category-insight">
+              <strong>¿Qué significa?</strong> Tu energía para llamadas, chat y tienda continuos. Alto = te energiza contacto repetitivo. Bajo = prefiere tranquilidad.
+            </div>
+          </div>
+
+          <div class="result-category">
+            <div class="category-emoji">📋</div>
+            <div class="category-name">Conocimiento Técnico</div>
+            <div class="score-display">
+              <div class="score-label">Puntuación</div>
+              <div class="score-value" id="scoreKnowledge">12</div>
+            </div>
+            <div class="score-bar">
+              <div class="score-fill" id="barKnowledge" style="width: 75%"></div>
+            </div>
+            <div class="category-insight">
+              <strong>¿Qué significa?</strong> Tu capacidad de memorizar catálogo y responder sin consultar. Alto = independiente. Bajo = necesita apoyo constante.
+            </div>
+          </div>
+
+          <div class="result-category">
+            <div class="category-emoji">🎁</div>
+            <div class="category-name">Conformidad con Catálogo</div>
+            <div class="score-display">
+              <div class="score-label">Puntuación</div>
+              <div class="score-value" id="scoreComformity">10</div>
+            </div>
+            <div class="score-bar">
+              <div class="score-fill" id="barComformity" style="width: 75%"></div>
+            </div>
+            <div class="category-insight">
+              <strong>¿Qué significa?</strong> Tu comodidad vendiendo catálogo preestablecido. Alto = ejecutora de lo existente. Bajo = necesita personalizar siempre.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer">
+        <div class="footer-note">
+          <p><strong>Nota importante:</strong> No existen respuestas "correctas" o "incorrectas". Este diagnóstico busca identificar afinidad natural con Demand Activator. Si tu perfil es fuerte en este rol, significa que prosperas en volumen, eficiencia y ciclos cortos. Si es bajo, significa que tu potencial está en otros roles comerciales. Este análisis es confidencial y será usado únicamente para alineación estratégica.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('surveyForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const formSection = document.getElementById('formSection');
+    const resultsWrapper = document.getElementById('resultsWrapper');
+    const progressBar = document.getElementById('progressBar');
+    const answeredCountSpan = document.getElementById('answeredCount');
+    
+    const answers = {};
+
+    // Handle scale button clicks
+    document.querySelectorAll('.scale-button').forEach(button => {
+      button.addEventListener('click', function(e) {
+        e.preventDefault();
+        const question = this.dataset.question;
+        const value = this.dataset.value;
+        
+        // Remove active class from all buttons for this question
+        document.querySelectorAll(`[data-question="${question}"]`).forEach(btn => {
+          btn.classList.remove('active');
+        });
+        
+        // Add active class to clicked button
+        this.classList.add('active');
+        
+        // Store answer
+        answers[question] = value;
+        
+        // Update progress
+        updateProgress();
+      });
+    });
+
+    function updateProgress() {
+      const totalQuestions = 20;
+      const answeredCount = Object.keys(answers).length;
+      const percentage = (answeredCount / totalQuestions) * 100;
+      
+      progressBar.style.width = percentage + '%';
+      answeredCountSpan.textContent = answeredCount;
+      
+      // Enable/disable submit button
+      if (answeredCount === totalQuestions) {
+        submitBtn.disabled = false;
+      } else {
+        submitBtn.disabled = true;
+      }
+    }
+
+    function calculateScores() {
+      // Bloque 1: Orientación a Volumen (q1, q2 invertida, q3)
+      const scoreVolume = parseInt(answers.q1) + (5 - parseInt(answers.q2)) + parseInt(answers.q3);
+      
+      // Bloque 2: Velocidad de Conversión (q4, q5, q6 invertida)
+      const scoreSpeed = parseInt(answers.q4) + parseInt(answers.q5) + (5 - parseInt(answers.q6));
+      
+      // Bloque 3: Sistematización (q7, q8, q9)
+      const scoreSystem = parseInt(answers.q7) + parseInt(answers.q8) + parseInt(answers.q9);
+      
+      // Bloque 4: Energía de Contacto (q10, q11, q12 invertida)
+      const scoreEnergy = parseInt(answers.q10) + parseInt(answers.q11) + (5 - parseInt(answers.q12));
+      
+      // Bloque 5: Conocimiento Técnico (q13, q14, q15, q16 invertida)
+      const scoreKnowledge = parseInt(answers.q13) + parseInt(answers.q14) + parseInt(answers.q15) + (5 - parseInt(answers.q16));
+      
+      // Bloque 6: Conformidad (q17, q18 invertida, q19, q20)
+      const scoreComformity = parseInt(answers.q17) + (5 - parseInt(answers.q18)) + parseInt(answers.q19) + parseInt(answers.q20);
+
+      return {
+        volume: scoreVolume,
+        speed: scoreSpeed,
+        system: scoreSystem,
+        energy: scoreEnergy,
+        knowledge: scoreKnowledge,
+        comformity: scoreComformity
+      };
+    }
+
+    function displayResults() {
+      const scores = calculateScores();
+      
+      // Update score displays
+      document.getElementById('scoreVolume').textContent = scores.volume;
+      document.getElementById('scoreSpeed').textContent = scores.speed;
+      document.getElementById('scoreSystem').textContent = scores.system;
+      document.getElementById('scoreEnergy').textContent = scores.energy;
+      document.getElementById('scoreKnowledge').textContent = scores.knowledge;
+      document.getElementById('scoreComformity').textContent = scores.comformity;
+
+      // Update progress bars with animation
+      setTimeout(() => {
+        document.getElementById('barVolume').style.width = (scores.volume / 12 * 100) + '%';
+        document.getElementById('barSpeed').style.width = (scores.speed / 12 * 100) + '%';
+        document.getElementById('barSystem').style.width = (scores.system / 12 * 100) + '%';
+        document.getElementById('barEnergy').style.width = (scores.energy / 12 * 100) + '%';
+        document.getElementById('barKnowledge').style.width = (scores.knowledge / 16 * 100) + '%';
+        document.getElementById('barComformity').style.width = (scores.comformity / 16 * 100) + '%';
+      }, 100);
+
+      // Log to console
+      console.log('Demand Activator Assessment:', {
+        timestamp: new Date().toISOString(),
+        answers: answers,
+        scores: scores
+      });
+    }
+
+    // Submit button click handler
+    submitBtn.addEventListener('click', function(e) {
+      e.preventDefault();
+      
+      if (Object.keys(answers).length === 20) {
+        // Hide form, show results
+        formSection.style.display = 'none';
+        resultsWrapper.classList.add('show');
+        
+        // Display results
+        displayResults();
+        
+        // Scroll to top after a small delay to ensure rendering
+        setTimeout(function() {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }, 100);
+      } else {
+        alert('Por favor completa todas las preguntas antes de enviar.');
+      }
+    });
+  </script>
+</body>
+</html>
